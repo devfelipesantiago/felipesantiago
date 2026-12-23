@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Felipe Santiago — Engenharia de Dados</title>
+  <meta name="description" content="Portfólio de Felipe Santiago: pipelines de dados, arquitetura Medallion, modelagem dimensional e cloud, com base em logística e engenharia de software.">
+  <meta name="author" content="Felipe Santiago">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Felipe Santiago — Engenharia de Dados">
+  <meta property="og:description" content="Pipelines, Data Lake, Data Warehouse e qualidade de dados — projetos com código, arquitetura e limitações documentadas.">
+  <meta property="og:url" content="https://devfelipesantiago.github.io/felipesantiago/">
+  <meta property="og:image" content="https://github.com/devfelipesantiago.png">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="site-header">
+    <nav class="nav wrap" aria-label="Navegação principal">
+      <a class="brand" href="#topo" aria-label="Felipe Santiago — início">
+        <span class="brand-mark" aria-hidden="true">FS</span>
+        <span>Felipe Santiago</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#projetos">Projetos</a></li>
+        <li><a href="#evidencias">Evidências</a></li>
+        <li><a href="#competencias">Competências</a></li>
+        <li><a href="#trajetoria">Trajetória</a></li>
+        <li><a class="nav-cta" href="#contato">Contato</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="conteudo">
+    <section class="hero wrap" id="topo">
+      <div class="hero-text">
+        <p class="eyebrow">Engenharia de Dados · Python · SQL · Cloud</p>
+        <h1>Dados operacionais virando decisão confiável.</h1>
+        <p class="lead">
+          Sou Felipe Santiago, profissional em transição para Engenharia de Dados com base em
+          <strong>logística</strong> e <strong>engenharia de software</strong>. Construo pipelines
+          ponta a ponta — ingestão, camadas Bronze/Silver/Gold, modelagem dimensional e regras
+          de qualidade — e documento arquitetura, decisões e limitações de cada projeto.
+        </p>
+        <p class="hero-meta">São Bernardo do Campo/SP · trabalho remoto · pós-graduando em Engenharia de Dados na PUC Minas</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#projetos">Ver projetos em destaque</a>
+          <a class="btn" href="https://www.linkedin.com/in/devfelipesantiago/" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn" href="https://github.com/devfelipesantiago" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+      <div class="hero-card" aria-label="Resumo do perfil">
+        <img class="avatar" src="https://github.com/devfelipesantiago.png" alt="Foto de Felipe Santiago" width="96" height="96">
+        <h2>O que eu entrego</h2>
+        <ul class="check-list">
+          <li>Pipelines ETL/ELT com separação entre operacional e analítico</li>
+          <li>Arquitetura Medallion e Data Warehouse em Star Schema</li>
+          <li>Regras de qualidade, deduplicação e auditoria de inconsistências</li>
+          <li>Código conteinerizado e reproduzível, sem caixa-preta</li>
+        </ul>
+        <p class="hero-note">Projetos educacionais são identificados como tal. Nada aqui simula experiência de produção que eu ainda não tive.</p>
+      </div>
+    </section>
+
+    <section class="section wrap" id="projetos">
+      <div class="section-head">
+        <p class="eyebrow">Cases</p>
+        <h2>Projetos em destaque</h2>
+        <p>Três projetos que mostram o ciclo completo: problema, arquitetura, qualidade de dados e consumo analítico.</p>
+      </div>
+
+      <article class="case case-featured">
+        <div class="case-body">
+          <div class="case-top">
+            <h3>Zoop Data Pipeline</h3>
+            <span class="status status-ok">Executável localmente</span>
+          </div>
+          <p class="case-problem"><strong>Problema:</strong> consultas analíticas rodando direto no banco transacional, concorrendo com a operação — somadas a dados brutos com valores negativos, referências quebradas e cadastros duplicados.</p>
+          <div class="flow" aria-label="Arquitetura: PostgreSQL OLTP, Bronze, Silver, Gold e Data Warehouse">
+            <span>PostgreSQL OLTP</span><span aria-hidden="true">→</span>
+            <span>Bronze</span><span aria-hidden="true">→</span>
+            <span>Silver</span><span aria-hidden="true">→</span>
+            <span>Gold</span><span aria-hidden="true">→</span>
+            <span>DW Star Schema</span>
+          </div>
+          <ul class="case-points">
+            <li>Data Lake local em Parquet com camadas Bronze, Silver e Gold</li>
+            <li>Data Warehouse dimensional com surrogate keys e <strong>SCD Tipo 2</strong> na dimensão cliente</li>
+            <li>Regras de qualidade na Silver: rejeição de negativos, integridade referencial, deduplicação e auditoria de pedidos vencidos</li>
+            <li>Dois bancos PostgreSQL via Docker Compose e pipeline reproduzível com um comando</li>
+          </ul>
+          <p class="tags" aria-label="Tecnologias">Python · PostgreSQL · Pandas · PyArrow · Parquet · Docker Compose · SQL</p>
+          <a class="case-link" href="https://github.com/devfelipesantiago/Zoop-Data-Pipeline" target="_blank" rel="noopener">Ver código e documentação do Zoop no GitHub →</a>
+        </div>
+      </article>
+
+      <div class="case-grid">
+        <article class="case">
+          <div class="case-top">
+            <h3>Alumart — Data Lake na AWS</h3>
+            <span class="status status-warn">Educacional · AWS não validada ponta a ponta</span>
+          </div>
+          <p class="case-problem"><strong>Problema:</strong> separar dados de um ERP transacional em camadas de armazenamento, tratamento e consumo analítico na nuvem.</p>
+          <div class="flow" aria-label="Arquitetura: PostgreSQL, Lambda, S3 Bronze Silver Gold, Glue Data Catalog">
+            <span>PostgreSQL</span><span aria-hidden="true">→</span>
+            <span>Lambda</span><span aria-hidden="true">→</span>
+            <span>S3 Bronze/Silver/Gold</span><span aria-hidden="true">→</span>
+            <span>Glue Catalog</span>
+          </div>
+          <ul class="case-points">
+            <li>Extração de cinco tabelas do ERP para o S3, com segredos no Secrets Manager</li>
+            <li>Silver com deduplicação, conversão de tipos, validações e escrita em Parquet</li>
+            <li>Gold com dimensões e fatos, particionamento e catálogo no AWS Glue</li>
+            <li>Infraestrutura descrita com AWS SAM; limitações documentadas no README</li>
+          </ul>
+          <p class="tags" aria-label="Tecnologias">AWS Lambda · S3 · Glue · SAM · Python · boto3 · Pandas · Parquet</p>
+          <a class="case-link" href="https://github.com/devfelipesantiago/Alumart-Data-Lake-na-AWS" target="_blank" rel="noopener">Ver código e documentação do Alumart no GitHub →</a>
+        </article>
+
+        <article class="case">
+          <div class="case-top">
+            <h3>Data Warehouse de Vendas</h3>
+            <span class="status">Educacional · Pentaho PDI</span>
+          </div>
+          <p class="case-problem"><strong>Problema:</strong> transformar arquivos transacionais em um modelo dimensional pronto para análise de vendas por cliente, produto, funcionário e tempo.</p>
+          <div class="flow" aria-label="Arquitetura: arquivos CSV, ETL no Pentaho, fato e dimensões">
+            <span>CSV transacional</span><span aria-hidden="true">→</span>
+            <span>ETL Pentaho</span><span aria-hidden="true">→</span>
+            <span>Fato + Dimensões</span>
+          </div>
+          <ul class="case-points">
+            <li>Star Schema com tabela fato de vendas e dimensões cliente, produto, funcionário e tempo</li>
+            <li>Lookups para tradução de chaves de negócio em surrogate keys</li>
+            <li>Desnormalização de hierarquias com merge joins e dimensão tempo gerada dinamicamente</li>
+            <li>Transformações modulares, uma por dimensão, com preview do resultado</li>
+          </ul>
+          <p class="tags" aria-label="Tecnologias">Pentaho Data Integration · Modelagem dimensional · ETL · SQL · CSV</p>
+          <a class="case-link" href="https://github.com/devfelipesantiago/DW-StarSchema" target="_blank" rel="noopener">Ver código e documentação do DW no GitHub →</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="evidencias">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Estudos aplicados</p>
+          <h2>Evidências complementares</h2>
+          <p>Material de estudo organizado como evidência de raciocínio técnico — separado dos cases para não inflar o portfólio.</p>
+        </div>
+        <div class="evidence-grid">
+          <article class="evidence">
+            <h3>SQL analítico em Databricks — TechNova RH</h3>
+            <p>Consultas sobre headcount, remuneração, admissões, senioridade e horas extras com CTEs, joins, agregações e tratamento de datas e nulos. Uma pergunta por arquivo.</p>
+            <p class="evidence-status">Estado: estudo aplicado; achados só são apresentados com metodologia.</p>
+            <a href="https://github.com/devfelipesantiago/Carreira-Alura/tree/main/Databricks/Lakehouse_notebooks_consultas/Projeto_Tecnova_RH" target="_blank" rel="noopener">Ver consultas da TechNova →</a>
+          </article>
+          <article class="evidence">
+            <h3>Orquestração com Apache Airflow</h3>
+            <p>DAGs com dependências, FileSensor, data lógica, agendamento, retry e funções de validação de arquivos e colunas separadas da orquestração.</p>
+            <p class="evidence-status">Estado: código implementado; validação local das funções é o próximo passo documentado.</p>
+            <a href="https://github.com/devfelipesantiago/Carreira-Alura/tree/main/Apache%20Airflow" target="_blank" rel="noopener">Ver estudos e DAGs de Airflow →</a>
+          </article>
+          <article class="evidence">
+            <h3>SQL com CTEs e funções de janela</h3>
+            <p>Agregações por conta e cliente, subconsultas e ranking com <code>RANK()</code> — incluindo o cuidado de que empates podem fazer um “top 10” retornar mais de dez linhas.</p>
+            <p class="evidence-status">Estado: exercícios documentados de SQL analítico.</p>
+            <a href="https://github.com/devfelipesantiago/Carreira-Alura/tree/main/MySQL/CTEs" target="_blank" rel="noopener">Ver exercícios de CTEs →</a>
+          </article>
+          <article class="evidence">
+            <h3>Qualidade e Data Profiling</h3>
+            <p>Perfilamento de dados com contagens, nulos, distintos e estatísticas por coluna como etapa anterior ao uso analítico — sem chamar profiling de governança completa.</p>
+            <p class="evidence-status">Estado: estudo aplicado de qualidade de dados.</p>
+            <a href="https://github.com/devfelipesantiago/Carreira-Alura/tree/main/Governan%C3%A7a%20de%20dados/Notebooks" target="_blank" rel="noopener">Ver notebooks de qualidade →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="competencias">
+      <div class="section-head">
+        <p class="eyebrow">Stack</p>
+        <h2>Competências por capacidade</h2>
+        <p>Cada grupo aponta para onde a competência é demonstrada, em vez de uma lista solta de logos.</p>
+      </div>
+      <div class="skills-grid">
+        <div class="skill">
+          <h3>Ingestão e processamento</h3>
+          <p>Python, Pandas, PySpark, APIs, web scraping, Parquet</p>
+          <p class="skill-proof">Prova: Zoop, Alumart, Tech News</p>
+        </div>
+        <div class="skill">
+          <h3>Modelagem e SQL</h3>
+          <p>Star Schema, SCD Tipo 2, CTEs, joins, agregações, PostgreSQL, MySQL, MongoDB</p>
+          <p class="skill-proof">Prova: Zoop, DW de Vendas, TechNova</p>
+        </div>
+        <div class="skill">
+          <h3>Orquestração e infraestrutura</h3>
+          <p>Apache Airflow, Docker, Docker Compose, Linux/Bash, Git/GitHub</p>
+          <p class="skill-proof">Prova: estudos de Airflow, Zoop conteinerizado</p>
+        </div>
+        <div class="skill">
+          <h3>Cloud e Data Lake</h3>
+          <p>AWS S3, Lambda, Glue Data Catalog, Secrets Manager, SAM; Databricks e Delta Lake em estudo</p>
+          <p class="skill-proof">Prova: Alumart, TechNova</p>
+        </div>
+        <div class="skill">
+          <h3>Qualidade de dados</h3>
+          <p>Regras de validação, deduplicação, integridade referencial, profiling, auditoria</p>
+          <p class="skill-proof">Prova: camada Silver do Zoop e do Alumart</p>
+        </div>
+        <div class="skill">
+          <h3>Domínio de negócio</h3>
+          <p>Logística e supply chain: operação, transporte, expedição, NF-e, indicadores operacionais</p>
+          <p class="skill-proof">Prova: trajetória profissional abaixo</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="trajetoria">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Background</p>
+          <h2>Trajetória</h2>
+        </div>
+        <div class="timeline">
+          <div class="timeline-item">
+            <h3>Engenharia de Dados — PUC Minas</h3>
+            <p>Pós-graduação lato sensu em andamento. Foco em pipelines, arquitetura Medallion, Databricks/Spark e governança.</p>
+          </div>
+          <div class="timeline-item">
+            <h3>Engenharia de software</h3>
+            <p>Desenvolvimento backend e APIs RESTful trabalhando com bancos de dados, pipelines de dados via API, modelagem, ingestão e consumo de dados.</p>
+          </div>
+          <div class="timeline-item">
+            <h3>Logística e supply chain</h3>
+            <p>Experiência operacional em empresas como Scania, GM, Adient e DHL Supply Chain. Tecnólogo em Gestão de Logística pela Anhanguera. É esse domínio que me faz enxergar o problema de negócio antes da ferramenta.</p>
+          </div>
+        </div>
+
+        <div class="backend">
+          <h3>Diferencial backend</h3>
+          <p>Antes do foco em dados, construí APIs com testes e arquitetura em camadas. Dois exemplos:</p>
+          <ul>
+            <li><a href="https://github.com/devfelipesantiago/Api-Rest-Typescript" target="_blank" rel="noopener">API REST em TypeScript</a> — Express, Sequelize, MySQL, Docker e testes unitários.</li>
+            <li><a href="https://github.com/devfelipesantiago/medical-integration" target="_blank" rel="noopener">Medical Integration API</a> — NestJS, TypeORM e SQLite para pedidos de exame e imagens DICOM.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap contact" id="contato">
+      <p class="eyebrow">Contato</p>
+      <h2>Vamos conversar sobre dados?</h2>
+      <p>Busco oportunidades em Engenharia/Análise de Dados, remotas ou na Grande São Paulo. Currículo completo disponível mediante contato.</p>
+      <div class="hero-actions contact-actions">
+        <a class="btn btn-primary" href="https://www.linkedin.com/in/devfelipesantiago/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="mailto:devfelipesantiago@gmail.com">devfelipesantiago@gmail.com</a>
+        <a class="btn" href="https://github.com/devfelipesantiago" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>© <span id="year">2026</span> Felipe Santiago · Portfólio de Engenharia de Dados</p>
+      <p><a href="#topo">Voltar ao topo ↑</a></p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
